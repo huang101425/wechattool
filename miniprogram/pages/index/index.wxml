@@ -1,0 +1,91 @@
+<view class="page-container">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-top">
+      <view class="header-title">我的表格</view>
+      <view class="header-actions">
+        <!-- Sync Status -->
+        <view class="sync-badge sync-{{syncStatus}}" wx:if="{{syncStatus !== 'synced'}}">
+          <text class="sync-dot"></text>
+          <text class="sync-text">{{syncLabel}}</text>
+        </view>
+        <view class="header-recycle" bindtap="onGoRecycle">
+          <text class="recycle-icon">🗑️</text>
+          <text class="recycle-text">回收站</text>
+        </view>
+      </view>
+    </view>
+    <view class="header-subtitle" wx:if="{{tables.length > 0}}">{{tables.length}} 个表格 · {{syncLabel}}</view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <skeleton-loader type="card" count="4" wx:if="{{loading}}"></skeleton-loader>
+
+  <!-- Dashboard -->
+  <view class="dashboard" wx:if="{{tables.length > 0 && !loading}}">
+    <view class="dash-item">
+      <view class="dash-value">{{stats.totalRecords}}</view>
+      <view class="dash-label">总记录</view>
+      <view class="dash-compare" wx:if="{{stats.compareText}}">
+        <text class="compare-text {{stats.compareDirection}}">{{stats.compareText}}</text>
+      </view>
+    </view>
+    <view class="dash-item">
+      <view class="dash-value">{{stats.todayCount}}</view>
+      <view class="dash-label">今日新增</view>
+      <view class="dash-compare" wx:if="{{stats.todayText}}">
+        <text class="compare-text">{{stats.todayText}}</text>
+      </view>
+    </view>
+    <view class="dash-item">
+      <view class="dash-value">{{stats.tableCount}}</view>
+      <view class="dash-label">表格数</view>
+    </view>
+    <view class="dash-item" wx:if="{{stats.streakDays > 0}}">
+      <view class="dash-value dash-streak">🔥 {{stats.streakDays}}</view>
+      <view class="dash-label">连续打卡</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:elif="{{tables.length === 0 && !loading}}"
+    scene="no-tables"
+    actionText="+ 创建表格"
+    showAction="{{true}}"
+    bind:action="onCreateTap">
+  </empty-state>
+
+  <!-- Table Grid -->
+  <view class="card-grid" wx:else>
+    <table-card
+      wx:for="{{tables}}"
+      wx:key="_id"
+      table="{{item}}"
+      bind:tap="onCardTap"
+      bind:longpress="onCardLongPress">
+    </table-card>
+  </view>
+
+  <!-- AI 助手入口 -->
+  <view class="fab ai-fab" bindtap="onAIChat" wx:if="{{!loading && tables.length > 0}}">
+    <text class="fab-icon">🤖</text>
+  </view>
+
+  <!-- 模板市场入口 -->
+  <view class="fab template-fab" bindtap="onGoTemplateMarket" wx:if="{{!loading && tables.length === 0}}">
+    <text class="fab-icon">🏪</text>
+  </view>
+
+  <!-- FAB -->
+  <view class="fab" bindtap="onCreateTap" wx:if="{{!loading}}">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- Error Tip Modal -->
+  <cloud-tip-modal showTipProps="{{showTip}}" title="{{errorTitle}}" content="{{errorContent}}">
+  </cloud-tip-modal>
+</view>
+
+<!-- 新手引导 -->
+<onboard-guide show="{{showOnboard}}" bind:close="onOnboardClose"></onboard-guide>

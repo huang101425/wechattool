@@ -1,0 +1,120 @@
+.og-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+}
+
+.og-overlay {
+  width: 100%;
+  max-width: 600rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 步骤指示器 */
+.og-steps {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 50rpx;
+}
+
+.og-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.og-dot.active {
+  width: 40rpx;
+  border-radius: 8rpx;
+  background: var(--color-primary);
+}
+
+.og-dot.done {
+  background: var(--color-success);
+}
+
+/* 卡片 */
+.og-card {
+  background: var(--color-card);
+  border-radius: 32rpx;
+  padding: 48rpx 40rpx 40rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.15);
+}
+
+.og-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.og-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 16rpx;
+}
+
+.og-desc {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* 操作按钮 */
+.og-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40rpx;
+}
+
+.og-btn-group {
+  display: flex;
+  gap: 16rpx;
+}
+
+.og-btn {
+  padding: 18rpx 36rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  transition: all 0.2s;
+}
+
+.og-skip {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.og-prev {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.og-prev.disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.og-next {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.og-next:active {
+  transform: scale(0.95);
+}

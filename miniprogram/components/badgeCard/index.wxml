@@ -1,0 +1,10 @@
+<view class="badge-card {{badge.unlocked ? 'unlocked' : 'locked'}}">
+  <view class="badge-icon-wrap">
+    <text class="badge-icon">{{badge.icon}}</text>
+    <view class="badge-lock" wx:if="{{!badge.unlocked}}">
+      <text class="lock-icon">🔒</text>
+    </view>
+  </view>
+  <view class="badge-name">{{badge.name}}</view>
+  <view class="badge-desc">{{badge.unlocked ? badge.description : badge.progress}}</view>
+</view>

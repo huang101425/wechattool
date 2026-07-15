@@ -1,0 +1,174 @@
+.col-editor-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.col-editor-panel {
+  width: 100%;
+  max-height: 75vh;
+  background: #FFFFFF;
+  border-radius: 24rpx 24rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 28rpx 20rpx;
+  border-bottom: 1rpx solid #F0F0F2;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+.panel-close {
+  font-size: 32rpx;
+  color: #86868B;
+  padding: 8rpx;
+}
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 28rpx 20rpx;
+}
+
+.panel-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 28rpx;
+  border-top: 1rpx solid #F0F0F2;
+  flex-shrink: 0;
+}
+
+.footer-cancel {
+  flex: 1; text-align: center;
+  padding: 20rpx 0; border-radius: 12rpx;
+  font-size: 30rpx; color: #4F8CFF;
+  background: #F0F1F5;
+}
+
+.footer-save {
+  flex: 2; text-align: center;
+  padding: 20rpx 0; border-radius: 12rpx;
+  font-size: 30rpx; color: #FFFFFF;
+  background: #4F8CFF; font-weight: 500;
+}
+
+/* --- Column List --- */
+.col-list { margin-top: 10rpx; }
+
+.col-list-title {
+  display: block;
+  font-size: 24rpx; color: #8E8E93;
+  margin-bottom: 12rpx;
+}
+
+.col-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 16rpx;
+  border-radius: 12rpx;
+  background: #FAFAFB;
+  margin-bottom: 8rpx;
+}
+
+.col-row-editing { background: #E8F0FE; }
+
+.col-row-info {
+  display: flex; align-items: center; gap: 10rpx; flex: 1; overflow: hidden;
+}
+
+.col-type-badge {
+  font-size: 20rpx; padding: 4rpx 10rpx; border-radius: 6rpx; font-weight: 500;
+}
+
+.col-type-text { background: #F0F0F2; color: #666; }
+.col-type-number { background: #E8F5E9; color: #2E7D32; }
+.col-type-date { background: #FCE4EC; color: #C62828; }
+.col-type-tag { background: #E3F2FD; color: #1565C0; }
+
+.col-name { font-size: 28rpx; color: #1D1D1F; font-weight: 500; }
+.col-key { font-size: 22rpx; color: #86868B; }
+
+.col-row-actions { display: flex; gap: 6rpx; flex-shrink: 0; }
+
+.col-btn {
+  width: 48rpx; height: 48rpx;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8rpx; font-size: 24rpx;
+}
+
+.col-btn-up, .col-btn-down { background: #F0F1F5; color: #4F8CFF; }
+.col-btn-edit { background: #E8F0FE; color: #4F8CFF; }
+.col-btn-del { background: #FFE5E5; color: #FF3B30; }
+
+/* --- Add Button --- */
+.add-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8rpx;
+  padding: 24rpx; border-radius: 12rpx;
+  border: 2rpx dashed #D0D0D5;
+  color: #4F8CFF; font-size: 28rpx;
+  margin-top: 16rpx;
+}
+
+.add-btn-icon { font-size: 32rpx; }
+
+/* --- Edit Form --- */
+.edit-form {
+  background: #FAFAFB;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-top: 16rpx;
+}
+
+.edit-form-title {
+  display: block;
+  font-size: 26rpx; font-weight: 600; color: #1D1D1F;
+  margin-bottom: 16rpx;
+}
+
+.edit-row { margin-bottom: 16rpx; }
+
+.edit-label {
+  display: block;
+  font-size: 22rpx; color: #86868B;
+  margin-bottom: 6rpx;
+}
+
+.edit-input {
+  width: 100%; height: 64rpx;
+  border: 1rpx solid #E5E5EA; border-radius: 8rpx;
+  padding: 0 16rpx; font-size: 26rpx; box-sizing: border-box;
+}
+
+.edit-picker {
+  width: 100%; height: 64rpx; line-height: 64rpx;
+  border: 1rpx solid #E5E5EA; border-radius: 8rpx;
+  padding: 0 16rpx; font-size: 26rpx; box-sizing: border-box;
+  color: #1D1D1F;
+}
+
+.edit-actions { display: flex; justify-content: flex-end; gap: 12rpx; margin-top: 8rpx; }
+
+.edit-btn-cancel {
+  padding: 12rpx 28rpx; border-radius: 8rpx;
+  font-size: 26rpx; color: #86868B; border: 1rpx solid #E5E5EA;
+}
+
+.edit-btn-save {
+  padding: 12rpx 28rpx; border-radius: 8rpx;
+  font-size: 26rpx; color: #FFFFFF; background: #4F8CFF;
+}

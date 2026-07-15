@@ -1,0 +1,103 @@
+<view class="page-container">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <view class="user-avatar">
+      <image class="avatar-img" src="{{userInfo.avatarUrl || '/images/icons/close.png'}}" mode="aspectFill" />
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.nickName || '微信用户'}}</view>
+      <view class="user-subtitle">数据安全存放于你的云环境中</view>
+    </view>
+  </view>
+
+  <!-- 同步状态 -->
+  <view class="section">
+    <view class="section-title">数据概览</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-value">{{stats.tableCount}}</view>
+        <view class="stat-label">表格数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.recordCount}}</view>
+        <view class="stat-label">总记录</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{syncStatusText}}</view>
+        <view class="stat-label">同步状态</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="section">
+    <view class="section-title">功能</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onNavigateToRecycleBin">
+        <view class="menu-left">
+          <view class="menu-icon">🗑️</view>
+          <view class="menu-text">回收站</view>
+        </view>
+        <view class="menu-right">
+          <text class="menu-badge" wx:if="{{deletedCount > 0}}">{{deletedCount}} 项待处理</text>
+          <view class="menu-arrow">›</view>
+        </view>
+      </view>
+
+      <view class="menu-item" bindtap="onNavigateToArchived">
+        <view class="menu-left">
+          <view class="menu-icon">📁</view>
+          <view class="menu-text">归档表格</view>
+        </view>
+        <view class="menu-right">
+          <view class="menu-arrow">›</view>
+        </view>
+      </view>
+
+      <view class="menu-item" bindtap="onNavigateToSettings">
+        <view class="menu-left">
+          <view class="menu-icon">⚙️</view>
+          <view class="menu-text">设置</view>
+        </view>
+        <view class="menu-right">
+          <text class="menu-value">{{themeText}} · {{fontSizeText}}</text>
+          <view class="menu-arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成就徽章 -->
+  <view class="section" wx:if="{{badges.length > 0}}">
+    <view class="section-title">🏆 成就徽章</view>
+    <scroll-view class="badges-scroll" scroll-x>
+      <view class="badges-grid">
+        <badge-card wx:for="{{badges}}" wx:key="id" badge="{{item}}"></badge-card>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 目标追踪 -->
+  <view class="section" wx:if="{{goals.length > 0}}">
+    <view class="section-title">🎯 目标追踪</view>
+    <view class="goals-list">
+      <goal-tracker wx:for="{{goals}}" wx:key="id" goal="{{item}}" size="small"></goal-tracker>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section">
+    <view class="menu-list">
+      <view class="menu-item">
+        <view class="menu-left">
+          <view class="menu-icon">ℹ️</view>
+          <view class="menu-text">关于 Tabular</view>
+        </view>
+        <view class="menu-right">
+          <text class="menu-value">v1.0.0</text>
+          <view class="menu-arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

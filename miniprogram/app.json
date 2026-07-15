@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tableDetail/index",
+    "pages/chart/index",
+    "pages/aiChat/index",
+    "pages/shareView/index",
+    "pages/formView/index",
+    "pages/templateMarket/index",
+    "pages/recycleBin/index",
+    "pages/archive/index",
+    "pages/my/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "backgroundColor": "#F5F5F7",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "Tabular",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#8E8E93",
+    "selectedColor": "#4F8CFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "🏠 首页"
+      },
+      {
+        "pagePath": "pages/archive/index",
+        "text": "📦 归档"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "👤 我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["pages/tableDetail/index", "pages/chart/index"]
+    },
+    "pages/tableDetail/index": {
+      "network": "all",
+      "packages": ["pages/chart/index", "pages/aiChat/index"]
+    }
+  }
+}

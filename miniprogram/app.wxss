@@ -1,0 +1,100 @@
+/**app.wxss**/
+
+/* ===== 浅色主题 (默认) ===== */
+page {
+  --color-primary: #4F8CFF;
+  --color-success: #34C759;
+  --color-warning: #FF9500;
+  --color-danger: #FF3B30;
+  --color-bg: #F5F5F7;
+  --color-card: #FFFFFF;
+  --color-text-primary: #1D1D1F;
+  --color-text-secondary: #86868B;
+  --color-border: #E5E5EA;
+  --color-tag-bg: #E8F0FE;
+  --color-tag-text: #4F8CFF;
+  --color-shadow: rgba(0, 0, 0, 0.04);
+  --color-mask: rgba(0, 0, 0, 0.45);
+  background: #F5F5F7;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ===== 深色主题 ===== */
+page.dark-theme {
+  --color-primary: #6BA0FF;
+  --color-success: #30D158;
+  --color-warning: #FF9F0A;
+  --color-danger: #FF453A;
+  --color-bg: #000000;
+  --color-card: #1C1C1E;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #98989D;
+  --color-border: #38383A;
+  --color-tag-bg: #1C3A5E;
+  --color-tag-text: #6BA0FF;
+  --color-shadow: rgba(0, 0, 0, 0.3);
+  --color-mask: rgba(0, 0, 0, 0.6);
+  background: #000000;
+}
+
+/* 自动跟随系统深色模式 */
+@media (prefers-color-scheme: dark) {
+  page.auto-dark {
+    --color-primary: #6BA0FF;
+    --color-success: #30D158;
+    --color-warning: #FF9F0A;
+    --color-danger: #FF453A;
+    --color-bg: #000000;
+    --color-card: #1C1C1E;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #98989D;
+    --color-border: #38383A;
+    --color-tag-bg: #1C3A5E;
+    --color-tag-text: #6BA0FF;
+    --color-shadow: rgba(0, 0, 0, 0.3);
+    --color-mask: rgba(0, 0, 0, 0.6);
+    background: #000000;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+button {
+  background: initial;
+}
+
+button:focus {
+  outline: 0;
+}
+
+button::after {
+  border: none;
+}
+
+/* Global utility classes */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

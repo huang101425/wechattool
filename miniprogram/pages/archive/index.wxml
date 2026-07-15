@@ -1,0 +1,30 @@
+<view class="page">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && tables.length === 0}}">
+    <text class="empty-icon">📦</text>
+    <text class="empty-title">暂无归档表格</text>
+    <text class="empty-desc">归档的表格会显示在这里</text>
+  </view>
+
+  <!-- 归档列表 -->
+  <view class="list" wx:if="{{!loading && tables.length > 0}}">
+    <view class="list-item" wx:for="{{tables}}" wx:key="_id">
+      <view class="item-left">
+        <text class="item-icon">{{item.icon || '📋'}}</text>
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-meta">{{item.recordCount || 0}} 条记录 · 归档于 {{item.updatedAt}}</text>
+        </view>
+      </view>
+      <view class="item-actions">
+        <button class="btn-restore" size="mini" bindtap="onUnarchive" data-id="{{item._id}}" data-name="{{item.name}}">取消归档</button>
+        <button class="btn-delete" size="mini" bindtap="onDelete" data-id="{{item._id}}" data-name="{{item.name}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

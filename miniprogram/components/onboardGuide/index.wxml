@@ -1,0 +1,33 @@
+<view class="og-mask" wx:if="{{show}}" catchtouchmove="noop">
+  <view class="og-overlay">
+    <!-- 步骤指示器 -->
+    <view class="og-steps">
+      <view
+        class="og-dot {{index === currentStep ? 'active' : (index < currentStep ? 'done' : '')}}"
+        wx:for="{{steps}}"
+        wx:key="id"
+        wx:for-index="index"
+      ></view>
+    </view>
+
+    <!-- 卡片 -->
+    <view class="og-card">
+      <view class="og-icon">{{steps[currentStep].icon}}</view>
+      <text class="og-title">{{steps[currentStep].title}}</text>
+      <text class="og-desc">{{steps[currentStep].desc}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="og-actions">
+      <view class="og-btn og-skip" bindtap="onSkip">跳过</view>
+      <view class="og-btn-group">
+        <view class="og-btn og-prev {{isFirstStep ? 'disabled' : ''}}" bindtap="onPrev" wx:if="{{!isFirstStep}}">
+          <text>上一步</text>
+        </view>
+        <view class="og-btn og-next" bindtap="onNext">
+          <text>{{isLastStep ? '开始使用 🚀' : '下一步'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

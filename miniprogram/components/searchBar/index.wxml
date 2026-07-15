@@ -1,0 +1,14 @@
+<view class="search-bar {{focused ? 'search-focused' : ''}}">
+  <view class="search-input-wrap">
+    <text class="search-icon">🔍</text>
+    <input class="search-input"
+           placeholder="{{placeholder}}"
+           value="{{keyword}}"
+           bindinput="onInput"
+           bindfocus="onFocus"
+           bindblur="onBlur"
+           confirm-type="search" />
+    <view class="search-clear" wx:if="{{keyword}}" catchtap="onClear">✕</view>
+  </view>
+  <view class="search-cancel" wx:if="{{focused}}" bindtap="onCancel">取消</view>
+</view>

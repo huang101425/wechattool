@@ -1,0 +1,68 @@
+<view class="page">
+  <!-- 显示设置 -->
+  <view class="section">
+    <text class="section-title">显示</text>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onToggleTheme">
+        <text class="menu-label">深色模式</text>
+        <view class="menu-right">
+          <text class="menu-value">{{themeModeText}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onChangeFontSize">
+        <text class="menu-label">字号大小</text>
+        <view class="menu-right">
+          <text class="menu-value">{{fontSizeText}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+      <view class="menu-item" bindtap="onChangeDefaultView">
+        <text class="menu-label">默认视图</text>
+        <view class="menu-right">
+          <text class="menu-value">{{defaultViewText}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="section">
+    <text class="section-title">数据管理</text>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onExportAll">
+        <text class="menu-label">导出所有数据</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onClearCache">
+        <text class="menu-label">清除本地缓存</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onPurgeExpired">
+        <text class="menu-label">清理过期数据</text>
+        <view class="menu-right">
+          <text class="menu-value">立即清理</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section">
+    <text class="section-title">关于</text>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onAbout">
+        <text class="menu-label">关于 Tabular</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text class="version-text">Tabular v1.0.0</text>
+    <text class="copyright">Built with WeChat CloudBase</text>
+  </view>
+</view>

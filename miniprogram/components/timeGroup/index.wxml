@@ -1,0 +1,21 @@
+<view class="time-group">
+  <view class="group-header" bindtap="toggleCollapse">
+    <view class="group-label-wrapper">
+      <text class="group-label">{{groupLabel}}</text>
+      <text class="group-count">{{records.length}}</text>
+    </view>
+    <view class="group-arrow {{isCollapsed ? 'collapsed' : ''}}">
+      ▼
+    </view>
+  </view>
+  <view class="group-body" wx:if="{{!isCollapsed}}">
+    <record-row
+      wx:for="{{records}}"
+      wx:key="_id"
+      record="{{item}}"
+      columns="{{columns}}"
+      bind:tap="onRecordTap"
+      bind:longpress="onRecordLongPress">
+    </record-row>
+  </view>
+</view>

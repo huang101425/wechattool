@@ -1,0 +1,9 @@
+{
+  "name": "cleanupService",
+  "version": "1.0.0",
+  "description": "定时清理过期软删除数据和异常检测",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

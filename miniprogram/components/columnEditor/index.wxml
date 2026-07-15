@@ -1,0 +1,83 @@
+<view class="col-editor-mask" catchtap="onCancel">
+  <view class="col-editor-panel" catchtap="noop">
+    <view class="panel-header">
+      <text class="panel-title">列设置</text>
+      <view class="panel-close" bindtap="onCancel">✕</view>
+    </view>
+
+    <scroll-view class="panel-body" scroll-y>
+      <!-- 已有列列表 -->
+      <view class="col-list">
+        <text class="col-list-title">{{localColumns.length}} 列</text>
+        <view class="col-row {{editingIdx === idx ? 'col-row-editing' : ''}}"
+              wx:for="{{localColumns}}" wx:key="key" wx:for-index="idx">
+          <view class="col-row-info">
+            <text class="col-type-badge col-type-{{item.type}}">
+              {{item.type === 'text' ? 'Aa' : item.type === 'number' ? '#' : item.type === 'date' ? '📅' : '🏷'}}
+            </text>
+            <text class="col-name">{{item.label}}</text>
+            <text class="col-key">({{item.key}})</text>
+          </view>
+          <view class="col-row-actions">
+            <view class="col-btn col-btn-up" bindtap="onMoveUp" data-idx="{{idx}}" wx:if="{{idx > 0}}">↑</view>
+            <view class="col-btn col-btn-down" bindtap="onMoveDown" data-idx="{{idx}}" wx:if="{{idx < localColumns.length - 1}}">↓</view>
+            <view class="col-btn col-btn-edit" bindtap="onEditColumn" data-idx="{{idx}}">✎</view>
+            <view class="col-btn col-btn-del" bindtap="onDeleteColumn" data-idx="{{idx}}">✕</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 新增 / 编辑表单 -->
+      <view class="edit-form" wx:if="{{addingNew || editingIdx >= 0}}">
+        <text class="edit-form-title">{{editingIdx >= 0 ? '编辑列' : '新增列'}}</text>
+
+        <view class="edit-row">
+          <text class="edit-label">字段标识（英文）</text>
+          <input class="edit-input" placeholder="如: amount" value="{{newColumn.key}}"
+                 bindinput="onNewKeyInput" disabled="{{editingIdx >= 0}}" />
+        </view>
+
+        <view class="edit-row">
+          <text class="edit-label">显示名称</text>
+          <input class="edit-input" placeholder="如: 金额" value="{{newColumn.label}}"
+                 bindinput="onNewLabelInput" />
+        </view>
+
+        <view class="edit-row">
+          <text class="edit-label">字段类型</text>
+          <picker mode="selector" range="{{['文本', '数字', '日期', '标签']}}" value="{{newColumn.type === 'text' ? 0 : newColumn.type === 'number' ? 1 : newColumn.type === 'date' ? 2 : 3}}"
+                  bindchange="onTypeSelect">
+            <view class="edit-picker">
+              {{newColumn.type === 'text' ? 'Aa 文本' : newColumn.type === 'number' ? '# 数字' : newColumn.type === 'date' ? '📅 日期' : '🏷 标签'}}
+            </view>
+          </picker>
+        </view>
+
+        <!-- 标签类型的选项 -->
+        <view class="edit-row" wx:if="{{newColumn.type === 'tag'}}">
+          <text class="edit-label">标签选项（逗号分隔）</text>
+          <input class="edit-input" placeholder="如: 餐饮, 交通, 购物"
+                 value="{{newColumn.optionsText}}" bindinput="onNewOptionsInput" />
+        </view>
+
+        <view class="edit-actions">
+          <view class="edit-btn-cancel" bindtap="onCancelNew">取消</view>
+          <view class="edit-btn-save" bindtap="{{editingIdx >= 0 ? 'onConfirmEdit' : 'onConfirmNew'}}">
+            {{editingIdx >= 0 ? '保存修改' : '添加列'}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 新增按钮 -->
+      <view class="add-btn" bindtap="onAddColumn" wx:if="{{!addingNew && editingIdx < 0}}">
+        <text class="add-btn-icon">＋</text>
+        <text>添加列</text>
+      </view>
+    </scroll-view>
+
+    <view class="panel-footer">
+      <view class="footer-cancel" bindtap="onCancel">取消</view>
+      <view class="footer-save" bindtap="onSave">应用</view>
+    </view>
+  </view>
+</view>

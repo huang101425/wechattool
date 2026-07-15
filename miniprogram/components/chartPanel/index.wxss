@@ -1,0 +1,102 @@
+.chart-panel {
+  background: var(--color-card, #FFFFFF);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.chart-empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.chart-empty-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary, #86868B);
+}
+
+.chart-container {
+  width: 100%;
+}
+
+.chart-canvas {
+  width: 100%;
+}
+
+/* ===== 饼图图例 ===== */
+.pie-legend {
+  padding: 16rpx 0;
+}
+
+.pie-legend-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.pie-legend-item:last-child {
+  border-bottom: none;
+}
+
+.pie-legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.pie-legend-name {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--color-text-primary, #1D1D1F);
+}
+
+.pie-legend-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary, #1D1D1F);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 热力图 ===== */
+.heatmap-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4rpx;
+  padding: 16rpx 0;
+}
+
+.heatmap-cell {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 6rpx;
+}
+
+.heatmap-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: var(--color-text-secondary, #86868B);
+  padding-top: 8rpx;
+}
+
+/* ===== 汇总 ===== */
+.chart-summary {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.summary-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #86868B);
+}

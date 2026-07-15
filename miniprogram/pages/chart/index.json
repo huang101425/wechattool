@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "图表分析",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "chart-panel": "../../components/chartPanel/index",
+    "empty-state": "../../components/emptyState/index",
+    "skeleton-loader": "../../components/skeletonLoader/index"
+  }
+}

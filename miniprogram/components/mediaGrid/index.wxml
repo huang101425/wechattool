@@ -1,0 +1,36 @@
+<view class="media-grid {{mode}}">
+  <!-- 紧凑模式（行内缩略图） -->
+  <block wx:if="{{mode === 'compact'}}">
+    <view class="compact-list">
+      <image
+        wx:for="{{media}}"
+        wx:key="id"
+        wx:if="{{index < maxDisplay}}"
+        class="compact-thumb"
+        src="{{item.thumbPath || item.cloudPath}}"
+        mode="aspectFill"
+        data-index="{{index}}"
+        bindtap="onImageTap">
+      </image>
+      <view class="compact-more" wx:if="{{media.length > maxDisplay}}">
+        <text class="more-text">+{{media.length - maxDisplay}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 宫格模式 -->
+  <block wx:if="{{mode === 'grid'}}">
+    <view class="grid-list">
+      <view class="grid-item" wx:for="{{media}}" wx:key="id" data-index="{{index}}">
+        <image class="grid-image" src="{{item.thumbPath || item.cloudPath}}" mode="aspectFill" bindtap="onImageTap"></image>
+        <view class="grid-remove" wx:if="{{editable}}" data-index="{{index}}" catchtap="onRemoveTap">
+          <text class="remove-icon">✕</text>
+        </view>
+      </view>
+      <view class="grid-item grid-add" wx:if="{{editable && media.length < maxDisplay}}" bindtap="onAddTap">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加图片</text>
+      </view>
+    </view>
+  </block>
+</view>

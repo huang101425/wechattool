@@ -1,0 +1,45 @@
+.time-group {
+  margin-bottom: 8rpx;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 28rpx;
+  background: #F5F5F7;
+}
+
+.group-label-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.group-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary, #1D1D1F);
+}
+
+.group-count {
+  font-size: 22rpx;
+  color: var(--color-text-secondary, #86868B);
+  background: #E5E5EA;
+  padding: 2rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.group-arrow {
+  font-size: 20rpx;
+  color: var(--color-text-secondary, #86868B);
+  transition: transform 0.2s;
+}
+
+.group-arrow.collapsed {
+  transform: rotate(-90deg);
+}
+
+.group-body {
+  background: var(--color-card, #FFFFFF);
+}

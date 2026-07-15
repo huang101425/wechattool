@@ -1,0 +1,43 @@
+<view class="skeleton-container">
+  <!-- 卡片骨架 -->
+  <block wx:if="{{type === 'card'}}">
+    <view class="sk-card" wx:for="{{items}}" wx:key="id">
+      <view class="sk-card-cover sk-animate"></view>
+      <view class="sk-card-body">
+        <view class="sk-line sk-line-title sk-animate"></view>
+        <view class="sk-line sk-line-sub sk-animate"></view>
+      </view>
+      <view class="sk-card-footer">
+        <view class="sk-badge sk-animate"></view>
+        <view class="sk-line sk-line-short sk-animate"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 列表骨架 -->
+  <block wx:if="{{type === 'list'}}">
+    <view class="sk-row" wx:for="{{items}}" wx:key="id">
+      <view class="sk-avatar sk-animate"></view>
+      <view class="sk-row-body">
+        <view class="sk-line sk-line-title sk-animate"></view>
+        <view class="sk-line sk-line-sub sk-animate"></view>
+      </view>
+      <view class="sk-line sk-line-short sk-animate"></view>
+    </view>
+  </block>
+
+  <!-- 详情骨架 -->
+  <block wx:if="{{type === 'detail'}}">
+    <view class="sk-detail-header">
+      <view class="sk-line sk-line-lg sk-animate"></view>
+      <view class="sk-line sk-line-md sk-animate"></view>
+    </view>
+    <view class="sk-detail-chart sk-animate"></view>
+    <view class="sk-row" wx:for="{{items}}" wx:key="id">
+      <view class="sk-row-body">
+        <view class="sk-line sk-line-title sk-animate"></view>
+        <view class="sk-line sk-line-sub sk-animate"></view>
+      </view>
+    </view>
+  </block>
+</view>

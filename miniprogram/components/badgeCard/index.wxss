@@ -1,0 +1,65 @@
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 16rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  width: 150rpx;
+  transition: all 0.2s;
+}
+
+.badge-card.locked {
+  opacity: 0.5;
+  background: #F9F9FB;
+}
+
+.badge-icon-wrap {
+  position: relative;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+}
+
+.badge-card.unlocked .badge-icon-wrap {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  border-radius: 50%;
+}
+
+.badge-card.locked .badge-icon-wrap {
+  background: #E5E5EA;
+  border-radius: 50%;
+}
+
+.badge-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.badge-lock {
+  position: absolute;
+  bottom: -4rpx;
+  right: -4rpx;
+}
+
+.lock-icon {
+  font-size: 24rpx;
+}
+
+.badge-name {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  text-align: center;
+  margin-bottom: 4rpx;
+}
+
+.badge-desc {
+  font-size: 20rpx;
+  color: #86868B;
+  text-align: center;
+  line-height: 1.3;
+}

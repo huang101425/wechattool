@@ -1,0 +1,11 @@
+.stats-bar {
+  background: var(--color-card, #FFFFFF);
+  padding: 18rpx 28rpx;
+  border-top: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.stats-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #86868B);
+  line-height: 1.5;
+}

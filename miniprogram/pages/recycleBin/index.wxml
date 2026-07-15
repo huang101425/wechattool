@@ -1,0 +1,60 @@
+<view class="page-container">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-row" wx:if="{{viewMode === 'records'}}">
+      <view class="back-btn" bindtap="onBackToList">← 返回</view>
+      <view class="header-title">{{currentTableName}} 的已删记录</view>
+    </view>
+    <view class="header-title" wx:else>回收站</view>
+    <view class="header-subtitle" wx:if="{{viewMode === 'tables'}}">删除后的表格将保留 30 天，超期自动清理</view>
+  </view>
+
+  <!-- 表格模式 -->
+  <block wx:if="{{viewMode === 'tables'}}">
+    <view class="empty-state" wx:if="{{deletedTables.length === 0}}">
+      <view class="empty-icon">🗑️</view>
+      <view class="empty-text">回收站为空</view>
+      <view class="empty-desc">删除的表格会出现在这里</view>
+    </view>
+
+    <view class="list" wx:else>
+      <view class="deleted-item" wx:for="{{deletedTables}}" wx:key="_id">
+        <view class="item-main" bindtap="onViewRecords" data-table="{{item}}">
+          <view class="item-icon">📋</view>
+          <view class="item-info">
+            <view class="item-name">{{item.name}}</view>
+            <view class="item-meta">
+              <text>{{item.recordCount || 0}} 条记录</text>
+              <text class="delete-days">{{item._deletedDays}}</text>
+            </view>
+          </view>
+          <view class="item-arrow">›</view>
+        </view>
+        <view class="item-actions">
+          <view class="action-btn restore" bindtap="onRestoreTable" data-table="{{item}}">恢复</view>
+          <view class="action-btn purge" bindtap="onPurgeTable" data-table="{{item}}">彻底删除</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 记录模式 -->
+  <block wx:if="{{viewMode === 'records'}}">
+    <view class="empty-state" wx:if="{{deletedRecords.length === 0}}">
+      <view class="empty-text">没有已删除的记录</view>
+    </view>
+
+    <view class="list" wx:else>
+      <view class="deleted-record" wx:for="{{deletedRecords}}" wx:key="_id">
+        <view class="record-info">
+          <view class="record-date">{{item._formattedDate}}</view>
+          <view class="record-days">{{item._deletedDays}}</view>
+        </view>
+        <view class="record-actions">
+          <view class="action-btn restore" bindtap="onRestoreRecord" data-record="{{item}}">恢复</view>
+          <view class="action-btn purge" bindtap="onPurgeRecord" data-record="{{item}}">彻底删除</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

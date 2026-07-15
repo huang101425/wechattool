@@ -1,0 +1,91 @@
+/* ===== 紧凑模式（行内缩略图） ===== */
+.compact-list {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.compact-thumb {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.compact-more {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 8rpx;
+  background: var(--color-bg, #F5F5F7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.more-text {
+  font-size: 22rpx;
+  color: var(--color-primary, #4F8CFF);
+  font-weight: 500;
+}
+
+/* ===== 宫格模式 ===== */
+.grid-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.grid-item {
+  width: calc(33.33% - 8rpx);
+  aspect-ratio: 1;
+  border-radius: 12rpx;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-bg, #F5F5F7);
+}
+
+.grid-image {
+  width: 100%;
+  height: 100%;
+}
+
+.grid-remove {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-icon {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.grid-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed var(--color-border, #E5E5EA);
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: var(--color-text-secondary, #86868B);
+  line-height: 1;
+}
+
+.add-text {
+  font-size: 22rpx;
+  color: var(--color-text-secondary, #86868B);
+  margin-top: 4rpx;
+}

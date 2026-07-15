@@ -1,0 +1,101 @@
+<view class="page-container">
+  <!-- 头部 -->
+  <view class="chat-header">
+    <view class="header-left">
+      <text class="header-title">🤖 AI 助手</text>
+      <text class="header-sub" wx:if="{{activeTableName}}">正在分析：{{activeTableName}}</text>
+    </view>
+    <view class="header-actions">
+      <view class="header-btn" bindtap="onToggleTablePicker">
+        <text>{{activeTableName || '选择表格'}}</text>
+        <text class="arrow">▾</text>
+      </view>
+      <view class="header-btn" bindtap="onClearChat">
+        <text>清空</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 表格选择器 -->
+  <view class="table-picker-dropdown" wx:if="{{showTablePicker && tables.length > 0}}">
+    <view class="table-picker-item" wx:for="{{tables}}" wx:key="_id" bindtap="onTableSelect" data-index="{{index}}">
+      <text>{{item.icon || '📋'}} {{item.name}}</text>
+      <text class="picker-count">{{item.recordCount || 0}} 条</text>
+    </view>
+  </view>
+
+  <view class="table-picker-dropdown" wx:if="{{showTablePicker && tables.length === 0}}">
+    <view class="table-picker-item">
+      <text>暂无表格，请先创建</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="chat-messages" scroll-y scroll-into-view="msg-{{messages[messages.length-1].id}}" scroll-with-animation>
+    <block wx:for="{{messages}}" wx:key="id">
+      <view class="msg-wrapper msg-{{item.role}}" id="msg-{{item.id}}">
+        <view class="msg-avatar">
+          <text wx:if="{{item.role === 'user'}}">👤</text>
+          <text wx:else>🤖</text>
+        </view>
+        <view class="msg-bubble">
+          <text class="msg-text">{{item.content}}</text>
+          <!-- 趋势数据 -->
+          <view wx:if="{{item.data && item.data.type === 'trend'}}" class="msg-data">
+            <view class="msg-trend-chart">
+              <view class="mini-chart">
+                <view class="mini-bar" wx:for="{{item.data.trends[0].points}}" wx:key="index"
+                  wx:for-item="p" wx:for-index="pi"
+                  style="height: {{p.value / item.data.trends[0].maxValue * 100 || 50}}rpx; background: {{item.data.trends[0].direction === 'up' ? '#FF6B4A' : item.data.trends[0].direction === 'down' ? '#34C759' : '#4F8CFF'}}">
+                </view>
+              </view>
+            </view>
+            <view class="msg-trend-summary">
+              <text class="trend-summary-text">{{item.data.advice}}</text>
+            </view>
+          </view>
+          <!-- 操作按钮 -->
+          <view wx:if="{{item.data && item.data.type === 'action'}}" class="msg-action">
+            <button class="action-btn" bindtap="onSaveRecordFromAI" data-parsed="{{item.data.data}}">{{item.data.label}}</button>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载中 -->
+    <view class="msg-wrapper msg-bot" wx:if="{{loading}}">
+      <view class="msg-avatar"><text>🤖</text></view>
+      <view class="msg-bubble loading-bubble">
+        <view class="typing-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions" wx:if="{{!loading}}">
+    <view class="quick-action-item" wx:for="{{quickActions}}" wx:key="action"
+          bindtap="onQuickAction" data-action="{{item.action}}">
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 输入栏 -->
+  <view class="chat-input-bar">
+    <input
+      class="chat-input"
+      placeholder="输入问题或数据，如「今天花了45元午餐」"
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      confirm-type="send"
+      bindconfirm="onSend"
+      disabled="{{loading}}">
+    </input>
+    <view class="chat-send-btn" bindtap="onSend">
+      <text class="send-icon">➤</text>
+    </view>
+  </view>
+</view>

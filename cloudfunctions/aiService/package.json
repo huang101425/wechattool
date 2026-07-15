@@ -1,0 +1,9 @@
+{
+  "name": "aiService",
+  "version": "1.0.0",
+  "description": "AI 服务：自然语言解析/查询/趋势分析/异常检测",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.1"
+  }
+}

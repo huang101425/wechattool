@@ -1,0 +1,52 @@
+<view class="page-container">
+  <!-- 头部 -->
+  <view class="share-header" wx:if="{{table}}">
+    <view class="share-table-info">
+      <text class="share-icon">{{table.icon || '📋'}}</text>
+      <text class="share-name">{{tableName}}</text>
+    </view>
+    <view class="share-meta">
+      <text class="share-count">{{records.length}} 条记录</text>
+      <text class="share-updated">更新于 {{table.updatedAt}}</text>
+    </view>
+  </view>
+
+  <!-- 加载 -->
+  <skeleton-loader type="list" count="5" wx:if="{{loading}}"></skeleton-loader>
+
+  <!-- 空状态 -->
+  <empty-state scene="no-records" wx:elif="{{records.length === 0}}"></empty-state>
+
+  <!-- 记录列表 -->
+  <view class="share-records" wx:else>
+    <view class="share-group" wx:for="{{groupedRecords}}" wx:key="label">
+      <view class="share-group-header">
+        <text class="share-group-label">{{item.label}}</text>
+        <text class="share-group-count">{{item.records.length}} 条</text>
+      </view>
+      <view class="share-row" wx:for="{{item.records}}" wx:key="_id" wx:for-item="rec">
+        <view class="share-row-data">
+          <block wx:for="{{columns}}" wx:key="key" wx:for-item="col">
+            <text class="share-row-field" wx:if="{{rec.data[col.key]}}">
+              <text class="share-row-label">{{col.label}}：</text>
+              <text class="share-row-value">{{rec.data[col.key]}}</text>
+            </text>
+          </block>
+        </view>
+        <view class="share-row-time">{{rec.createdAt}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="share-footer" wx:if="{{!loading}}">
+    <button class="share-btn" open-type="share">
+      <text>📤 分享给好友</text>
+    </button>
+  </view>
+
+  <!-- 错误 -->
+  <view class="error-page" wx:if="{{errorTitle}}">
+    <empty-state scene="error" title="{{errorTitle}}" content="{{errorContent}}"></empty-state>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+{
+  "navigationBarTitleText": "表格详情",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "quick-entry-bar": "../../components/quickEntryBar/index",
+    "time-group": "../../components/timeGroup/index",
+    "stats-bar": "../../components/statsBar/index",
+    "cloud-tip-modal": "../../components/cloudTipModal/index",
+    "column-editor": "../../components/columnEditor/index",
+    "search-bar": "../../components/searchBar/index",
+    "media-grid": "../../components/mediaGrid/index",
+    "empty-state": "../../components/emptyState/index",
+    "virtual-list": "../../components/virtualList/index",
+    "record-row": "../../components/recordRow/index"
+  }
+}

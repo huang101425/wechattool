@@ -1,0 +1,87 @@
+.skeleton-container { width: 100%; }
+
+/* ===== 呼吸动画 ===== */
+.sk-animate {
+  background: linear-gradient(90deg, var(--color-border, #E5E5EA) 25%, var(--color-bg, #F5F5F7) 50%, var(--color-border, #E5E5EA) 75%);
+  background-size: 200% 100%;
+  animation: skShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sk-line {
+  height: 24rpx;
+  border-radius: 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.sk-line-title { width: 60%; }
+.sk-line-sub { width: 40%; }
+.sk-line-short { width: 30%; }
+.sk-line-md { width: 50%; height: 28rpx; }
+.sk-line-lg { width: 70%; height: 36rpx; margin-bottom: 16rpx; }
+
+/* ===== 卡片骨架 ===== */
+.sk-card {
+  background: var(--color-card, #FFFFFF);
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx var(--color-shadow, rgba(0,0,0,0.04));
+}
+
+.sk-card-cover {
+  height: 120rpx;
+}
+
+.sk-card-body {
+  padding: 20rpx 24rpx 0;
+}
+
+.sk-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 24rpx 24rpx;
+}
+
+.sk-badge {
+  width: 100rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+}
+
+/* ===== 行骨架 ===== */
+.sk-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 28rpx;
+  border-bottom: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.sk-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.sk-row-body {
+  flex: 1;
+}
+
+/* ===== 详情骨架 ===== */
+.sk-detail-header {
+  padding: 32rpx 28rpx 20rpx;
+  border-bottom: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.sk-detail-chart {
+  height: 220rpx;
+  margin: 24rpx 28rpx;
+  border-radius: 16rpx;
+}

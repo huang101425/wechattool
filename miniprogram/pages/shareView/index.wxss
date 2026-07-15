@@ -1,0 +1,109 @@
+.page-container {
+  min-height: 100vh;
+  background: #F5F5F7;
+  padding-bottom: 40rpx;
+}
+
+.share-header {
+  background: linear-gradient(135deg, #4F8CFF, #6BA0FF);
+  padding: 40rpx 28rpx 32rpx;
+  color: #FFFFFF;
+}
+
+.share-table-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.share-icon {
+  font-size: 48rpx;
+}
+
+.share-name {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.share-meta {
+  display: flex;
+  gap: 24rpx;
+}
+
+.share-count, .share-updated {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.75);
+}
+
+.share-records {
+  margin: 20rpx 20rpx 0;
+}
+
+.share-group {
+  margin-bottom: 24rpx;
+}
+
+.share-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8rpx 12rpx;
+}
+
+.share-group-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #86868B;
+}
+
+.share-group-count {
+  font-size: 22rpx;
+  color: #C7C7CC;
+}
+
+.share-row {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.share-row-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6rpx 20rpx;
+}
+
+.share-row-field {
+  font-size: 26rpx;
+  color: #1D1D1F;
+}
+
+.share-row-label {
+  color: #86868B;
+}
+
+.share-row-time {
+  font-size: 22rpx;
+  color: #C7C7CC;
+  margin-top: 10rpx;
+}
+
+.share-footer {
+  padding: 30rpx 40rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.share-btn {
+  background: #4F8CFF;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+  padding: 22rpx;
+  text-align: center;
+}
+
+.error-page {
+  padding-top: 200rpx;
+}

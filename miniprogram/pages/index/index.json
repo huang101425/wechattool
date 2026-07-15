@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "我的表格",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "table-card": "../../components/tableCard/index",
+    "cloud-tip-modal": "../../components/cloudTipModal/index",
+    "skeleton-loader": "../../components/skeletonLoader/index",
+    "empty-state": "../../components/emptyState/index",
+    "onboard-guide": "../../components/onboardGuide/index"
+  }
+}

@@ -1,0 +1,20 @@
+<view class="record-row" bindtap="onTap" bindlongpress="onLongPress">
+  <block wx:for="{{columns}}" wx:key="key">
+    <!-- 标签类型：显示彩色badge -->
+    <view class="cell tag-cell" wx:if="{{item.type === 'tag'}}">
+      <text class="tag-badge">{{record.data[item.key] || '-'}}</text>
+    </view>
+    <!-- 其他类型 -->
+    <view class="cell {{item.type === 'number' ? 'num-cell' : 'text-cell'}}" wx:else>
+      <text class="cell-text {{item.type === 'number' ? 'num-text' : ''}}">{{formatCell(record.data[item.key], item)}}</text>
+    </view>
+  </block>
+
+  <!-- 附件缩略图 -->
+  <media-grid
+    wx:if="{{record.media && record.media.length > 0}}"
+    media="{{record.media}}"
+    mode="compact"
+    maxDisplay="3">
+  </media-grid>
+</view>

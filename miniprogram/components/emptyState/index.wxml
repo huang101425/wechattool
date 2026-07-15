@@ -1,0 +1,10 @@
+<view class="empty-container">
+  <view class="empty-illustration">
+    <text class="empty-emoji">{{sceneConfig[scene].icon}}</text>
+  </view>
+  <text class="empty-title">{{title || sceneConfig[scene].title}}</text>
+  <text class="empty-desc">{{description || sceneConfig[scene].desc}}</text>
+  <view class="empty-action" wx:if="{{showAction && actionText}}" bindtap="onActionTap">
+    <text class="empty-action-text">{{actionText}}</text>
+  </view>
+</view>

@@ -1,0 +1,3 @@
+<view class="stats-bar" wx:if="{{visible}}">
+  <text class="stats-text">{{statsText}}</text>
+</view>

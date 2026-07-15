@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "chart-panel": "/components/chartPanel/index",
+    "badge-card": "/components/badgeCard/index"
+  },
+  "navigationBarTitleText": "AI 助手"
+}

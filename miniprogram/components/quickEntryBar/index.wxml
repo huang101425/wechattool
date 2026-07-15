@@ -1,0 +1,72 @@
+<view class="entry-bar">
+  <view class="entry-header">
+    <text class="entry-title">快速录入</text>
+    <view class="entry-header-right">
+      <text class="batch-indicator" wx:if="{{batchCount > 0}}">已存 {{batchCount}} 条</text>
+      <!-- 拍照按钮 -->
+      <view class="media-btn" bindtap="onMediaTap">
+        <text class="media-icon">📷</text>
+      </view>
+      <view class="batch-toggle" bindtap="onToggleBatch">
+        <text class="batch-icon">{{batchMode ? '●' : '○'}}</text>
+        <text class="batch-text">批量</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="entry-form">
+    <view class="form-field" wx:for="{{columns}}" wx:key="key">
+      <!-- 日期 -->
+      <block wx:if="{{item.type === 'date'}}">
+        <picker class="field-picker" mode="date" value="{{formData[item.key] || ''}}" bindchange="onDateChange" data-key="{{item.key}}">
+          <view class="picker-display {{formData[item.key] ? '' : 'placeholder'}}">
+            {{formData[item.key] || item.label}}
+          </view>
+        </picker>
+      </block>
+
+      <!-- 标签 -->
+      <block wx:elif="{{item.type === 'tag'}}">
+        <picker class="field-picker" mode="selector" range="{{getTagOptions(item)}}" value="{{tagIndexMap[item.key] || 0}}" bindchange="onTagChange" data-key="{{item.key}}">
+          <view class="picker-display {{formData[item.key] ? '' : 'placeholder'}}">
+            {{formData[item.key] || item.label}}
+          </view>
+        </picker>
+      </block>
+
+      <!-- 文本/数字 -->
+      <block wx:else>
+        <input
+          class="field-input"
+          type="{{item.type === 'number' ? 'digit' : 'text'}}"
+          placeholder="{{item.label}}"
+          value="{{formData[item.key] || ''}}"
+          data-key="{{item.key}}"
+          bindinput="onFieldInput"
+          confirm-type="done">
+        </input>
+      </block>
+    </view>
+  </view>
+
+  <!-- 附件预览区 -->
+  <media-grid
+    wx:if="{{media.length > 0}}"
+    media="{{media}}"
+    mode="compact"
+    maxDisplay="6"
+    editable="{{true}}"
+    bind:addmedia="onMediaTap"
+    bind:removemedia="onRemoveMedia">
+  </media-grid>
+
+  <!-- 操作按钮 -->
+  <view class="entry-actions">
+    <view class="btn-clear" bindtap="onClear">
+      <text class="btn-text-clear">{{batchMode ? '退出批量' : '清空'}}</text>
+    </view>
+    <view class="btn-submit" bindtap="onSubmit">
+      <text class="btn-text-submit">{{editingRecordId ? '更新' : '保存'}}</text>
+    </view>
+  </view>
+</view>

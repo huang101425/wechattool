@@ -1,0 +1,82 @@
+.goal-tracker {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 20rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+}
+
+.goal-ring-wrapper {
+  flex-shrink: 0;
+}
+
+.size-small .goal-ring-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.size-medium .goal-ring-wrapper {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.goal-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goal-ring-inner {
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.size-small .goal-ring-inner {
+  width: 70%;
+  height: 70%;
+}
+
+.goal-percent {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+
+.size-small .goal-percent {
+  font-size: 22rpx;
+}
+
+.goal-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  display: block;
+}
+
+.goal-value {
+  font-size: 24rpx;
+  color: #86868B;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.goal-status {
+  font-size: 22rpx;
+  font-weight: 500;
+  margin-top: 4rpx;
+  display: block;
+}

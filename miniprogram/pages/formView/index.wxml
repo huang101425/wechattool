@@ -1,0 +1,67 @@
+<view class="page-container">
+  <!-- 表格信息 -->
+  <view class="form-header" wx:if="{{table}}">
+    <text class="form-table-icon">{{table.icon || '📋'}}</text>
+    <text class="form-table-name">{{tableName}}</text>
+    <text class="form-table-desc">请填写以下信息并提交</text>
+  </view>
+
+  <!-- 提交成功 -->
+  <view class="form-success" wx:if="{{submitted}}">
+    <text class="success-icon">✅</text>
+    <text class="success-title">提交成功！</text>
+    <text class="success-desc">谢谢你填写「{{tableName}}」</text>
+    <button class="success-btn" bindtap="onReset">继续填写</button>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-body" wx:elif="{{columns.length > 0 && !submitted}}">
+    <view class="form-field" wx:for="{{columns}}" wx:key="key">
+      <view class="form-field-label">
+        <text>{{item.label}}</text>
+        <text class="required" wx:if="{{item.required}}">*</text>
+      </view>
+
+      <!-- 日期 -->
+      <block wx:if="{{item.type === 'date'}}">
+        <picker mode="date" value="{{formData[item.key]}}" bindchange="onDateChange" data-key="{{item.key}}">
+          <view class="form-picker">
+            <text class="{{formData[item.key] ? '' : 'placeholder'}}">{{formData[item.key] || '请选择日期'}}</text>
+          </view>
+        </picker>
+      </block>
+
+      <!-- 标签选择 -->
+      <block wx:elif="{{item.type === 'tag'}}">
+        <picker mode="selector" range="{{item.options || []}}" value="{{getTagIndex(item)}}" bindchange="onTagChange" data-key="{{item.key}}">
+          <view class="form-picker">
+            <text class="{{formData[item.key] ? '' : 'placeholder'}}">{{formData[item.key] || '请选择' + item.label}}</text>
+          </view>
+        </picker>
+      </block>
+
+      <!-- 文本/数字 -->
+      <block wx:else>
+        <input
+          class="form-input"
+          type="{{item.type === 'number' ? 'digit' : 'text'}}"
+          placeholder="请输入{{item.label}}{{item.unit ? '(' + item.unit + ')' : ''}}"
+          value="{{formData[item.key] || ''}}"
+          data-key="{{item.key}}"
+          bindinput="onFieldInput">
+        </input>
+      </block>
+    </view>
+
+    <button class="form-submit-btn" bindtap="onSubmit" disabled="{{submitting}}" loading="{{submitting}}">
+      {{submitting ? '提交中...' : '提交表单'}}
+    </button>
+  </view>
+
+  <!-- 错误 -->
+  <view class="form-error" wx:if="{{errorTitle}}">
+    <text class="error-icon">⚠️</text>
+    <text class="error-title">{{errorTitle}}</text>
+    <text class="error-content">{{errorContent}}</text>
+  </view>
+</view>

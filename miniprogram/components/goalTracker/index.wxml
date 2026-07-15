@@ -1,0 +1,15 @@
+<view class="goal-tracker size-{{size}}">
+  <view class="goal-ring-wrapper">
+    <!-- 环形进度（使用 Canvas 的降级方案：CSS circle） -->
+    <view class="goal-ring" style="background: conic-gradient({{color}} {{percent * 3.6}}deg, #E5E5EA {{percent * 3.6}}deg)">
+      <view class="goal-ring-inner">
+        <text class="goal-percent">{{percent}}%</text>
+      </view>
+    </view>
+  </view>
+  <view class="goal-info">
+    <text class="goal-label">{{goal.label || '进度'}}</text>
+    <text class="goal-value">{{goal.current}}{{goal.unit || ''}} / {{goal.target}}{{goal.unit || ''}}</text>
+    <text class="goal-status" style="color: {{color}}">{{statusText}}</text>
+  </view>
+</view>

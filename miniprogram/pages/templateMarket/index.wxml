@@ -1,0 +1,44 @@
+<view class="page">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-title">模板市场</view>
+    <view class="header-desc">选择模板，快速开始记录</view>
+  </view>
+
+  <!-- 标签筛选 -->
+  <scroll-view class="tag-bar" scroll-x enable-flex>
+    <view
+      class="tag-item {{activeTag === item ? 'active' : ''}}"
+      wx:for="{{tags}}"
+      wx:key="*this"
+      wx:for-item="item"
+      data-tag="{{item}}"
+      bindtap="onTagTap"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 模板宫格 -->
+  <view class="template-grid">
+    <view
+      class="template-card"
+      wx:for="{{filteredTemplates}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTemplateTap"
+    >
+      <view class="template-cover {{item.key}}-cover">
+        <text class="template-icon">{{item.icon}}</text>
+      </view>
+      <view class="template-body">
+        <text class="template-name">{{item.name}}</text>
+        <text class="template-desc">{{item.desc}}</text>
+        <view class="template-tag">{{item.tag}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-tip">
+    <text class="footer-text">更多模板即将上线，敬请期待</text>
+  </view>
+</view>

@@ -1,0 +1,112 @@
+.chart-page {
+  min-height: 100vh;
+  background: var(--color-bg, #F5F5F7);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-header {
+  background: var(--color-card, #FFFFFF);
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.range-tabs {
+  display: flex;
+  gap: 8rpx;
+}
+
+.range-tab {
+  padding: 12rpx 28rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary, #86868B);
+  background: var(--color-bg, #F5F5F7);
+  transition: all 0.2s;
+}
+
+.range-tab.active {
+  background: var(--color-primary, #4F8CFF);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.chart-scroll {
+  flex: 1;
+  padding: 24rpx;
+}
+
+.chart-section {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary, #1D1D1F);
+  margin-bottom: 16rpx;
+}
+
+/* ===== 数据摘要 ===== */
+.summary-card {
+  background: var(--color-card, #FFFFFF);
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary, #86868B);
+}
+
+.summary-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary, #1D1D1F);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 导出栏 ===== */
+.export-bar {
+  padding: 20rpx 24rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: var(--color-card, #FFFFFF);
+  border-top: 1rpx solid var(--color-border, #E5E5EA);
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 20rpx;
+  background: var(--color-primary, #4F8CFF);
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(79, 140, 255, 0.3);
+}
+
+.export-btn:active {
+  opacity: 0.85;
+}
+
+.export-icon {
+  font-size: 32rpx;
+}
+
+.export-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}

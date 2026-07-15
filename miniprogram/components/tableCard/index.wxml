@@ -1,0 +1,41 @@
+<view class="table-card {{table.template || 'blank'}}" bindtap="onTap" bindlongpress="onLongPress">
+  <!-- 渐变封面 -->
+  <view class="card-cover {{table.template || 'blank'}}">
+    <view class="cover-gradient"></view>
+    <view class="cover-content">
+      <text class="cover-icon">{{table.icon || '📋'}}</text>
+      <!-- 同步状态 -->
+      <view class="sync-status" wx:if="{{table.syncStatus}}">
+        <view class="sync-dot {{table.syncStatus}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="card-body">
+    <view class="card-name text-ellipsis">{{table.name || '未命名'}}</view>
+    <view class="card-template-badge {{table.template || 'blank'}}">
+      <text class="template-text">{{templateLabel}}</text>
+    </view>
+    <!-- 本月摘要（如有数值列） -->
+    <view class="card-summary" wx:if="{{summary}}">
+      <text class="summary-text">{{summary}}</text>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="card-footer">
+    <view class="card-badge-wrap">
+      <view class="card-badge records-badge">
+        <text class="badge-text">{{table.recordCount || 0}} 条记录</text>
+      </view>
+      <view class="card-badge day-badge" wx:if="{{todayCount > 0}}">
+        <text class="badge-text">+{{todayCount}} 今天</text>
+      </view>
+    </view>
+    <view class="card-meta">
+      <text class="card-sync" wx:if="{{table.syncStatus}}">{{syncLabel}}</text>
+      <text class="card-time">{{formatTime(table.updatedAt)}}</text>
+    </view>
+  </view>
+</view>

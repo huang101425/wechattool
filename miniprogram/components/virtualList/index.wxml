@@ -1,0 +1,26 @@
+<view class="vl-container">
+  <scroll-view
+    class="vl-scroll"
+    scroll-y="true"
+    enhanced
+    show-scrollbar="{{false}}"
+    bindscroll="onScroll"
+    style="height: 100%;"
+  >
+    <view class="vl-phantom" style="height: {{totalHeight}}px;">
+      <view class="vl-content" style="transform: translateY({{offsetTop}}px);">
+        <record-row
+          wx:for="{{visibleRecords}}"
+          wx:key="_id"
+          wx:for-index="vIdx"
+          wx:for-item="record"
+          record="{{record}}"
+          columns="{{columns}}"
+          data-index="{{vIdx}}"
+          bind:tap="onRecordTapProxy"
+          bind:longpress="onRecordLongPressProxy">
+        </record-row>
+      </view>
+    </view>
+  </scroll-view>
+</view>

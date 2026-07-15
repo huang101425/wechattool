@@ -1,0 +1,158 @@
+.page-container {
+  min-height: 100vh;
+  background: #F5F5F7;
+  padding-bottom: 40rpx;
+}
+
+/* 用户卡片 */
+.user-card {
+  background: #4F8CFF;
+  padding: 60rpx 40rpx 40rpx;
+  display: flex;
+  align-items: center;
+  border-radius: 0 0 24rpx 24rpx;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4rpx solid rgba(255, 255, 255, 0.4);
+  margin-right: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.user-subtitle {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 统计区域 */
+.section {
+  margin: 30rpx 24rpx 0;
+}
+
+.section-title {
+  font-size: 24rpx;
+  color: #86868B;
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+}
+
+.stats-grid {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4F8CFF;
+  margin-bottom: 6rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #86868B;
+}
+
+/* 菜单列表 */
+.menu-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 28rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  font-size: 30rpx;
+  color: #1D1D1F;
+}
+
+.menu-right {
+  display: flex;
+  align-items: center;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #C7C7CC;
+  margin-left: 12rpx;
+}
+
+.menu-value {
+  font-size: 26rpx;
+  color: #86868B;
+}
+
+.menu-badge {
+  font-size: 22rpx;
+  color: #FF3B30;
+  background: #FFEBED;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+/* 徽章 */
+.badges-scroll {
+  white-space: nowrap;
+  margin-bottom: 4rpx;
+}
+
+.badges-grid {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 0 0 10rpx;
+}
+
+/* 目标列表 */
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}

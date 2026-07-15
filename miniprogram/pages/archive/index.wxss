@@ -1,0 +1,86 @@
+.page {
+  min-height: 100vh;
+  background: #F5F5F7;
+  padding-bottom: 20rpx;
+}
+
+/* 加载 */
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+.loading-text {
+  color: #8E8E93;
+  font-size: 28rpx;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 60rpx 0;
+}
+.empty-icon { font-size: 96rpx; margin-bottom: 24rpx; }
+.empty-title { font-size: 32rpx; color: #1D1D1F; font-weight: 600; margin-bottom: 12rpx; }
+.empty-desc { font-size: 26rpx; color: #8E8E93; }
+
+/* 列表 */
+.list {
+  padding: 24rpx;
+}
+.list-item {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+}
+.item-left {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.item-icon {
+  font-size: 44rpx;
+  margin-right: 20rpx;
+}
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.item-name {
+  font-size: 30rpx;
+  color: #1D1D1F;
+  font-weight: 500;
+  margin-bottom: 6rpx;
+}
+.item-meta {
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+.item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+}
+.btn-restore {
+  background: #4F8CFF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  padding: 8rpx 24rpx;
+}
+.btn-delete {
+  background: #FF3B30;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  padding: 8rpx 24rpx;
+}

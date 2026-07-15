@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "record-row": "/components/recordRow/index",
+    "time-group": "/components/timeGroup/index",
+    "empty-state": "/components/emptyState/index"
+  },
+  "navigationBarTitleText": "表格分享"
+}
