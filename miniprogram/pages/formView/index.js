@@ -124,7 +124,7 @@ Page({
 
     // 本地保存
     storageService.addRecordToCache(this.data.tableId, newRecord);
-    syncService.addToQueue({ action: 'addRecord', tableId: this.data.tableId, payload: formData });
+    syncService.addToQueue({ action: 'addRecord', tableId: this.data.tableId, localId: newRecord._id, payload: formData });
 
     this.setData({ submitting: false, submitted: true });
     wx.showToast({ title: '提交成功！', icon: 'success' });

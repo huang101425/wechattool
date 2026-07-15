@@ -31,6 +31,8 @@ Page({
   onLoad: function () {
     var that = this;
     this.checkEnv();
+    // 首次加载：拉取云端数据
+    tableStore.loadTables();
 
     this._unsubs.push(
       tableStore.subscribe(function (snapshot) {
@@ -57,7 +59,8 @@ Page({
   },
 
   onShow: function () {
-    tableStore.loadTables();
+    // 只刷新本地缓存，不做云端拉取（避免覆盖本地新增）
+    tableStore.refreshFromCache();
     syncStore.refresh();
     this.checkOnboard();
   },
@@ -176,6 +179,24 @@ Page({
     }
   },
 
+  // 云端同步后，实时更新已打开的 tableDetail 页面的 tableId
+  updateTableDetailPage: function (oldId, newTable) {
+    try {
+      var pages = getCurrentPages();
+      for (var i = 0; i < pages.length; i++) {
+        var pg = pages[i];
+        if (pg.route === 'pages/tableDetail/index' && pg.data && pg.data.tableId === oldId) {
+          pg.setData({
+            tableId: newTable._id,
+            tableName: newTable.name
+          });
+          pg.loadData();
+          break;
+        }
+      }
+    } catch (e) { /* ignore */ }
+  },
+
   onCreateTap: function () {
     // wx.showActionSheet 最多 6 项，取前 5 个常用模板 + "更多模板"
     var allTemplates = constants.TEMPLATE_LIST;
@@ -243,12 +264,23 @@ Page({
     tableStore.addTableLocally(localTable);
     wx.hideLoading();
 
+    // 创建成功后自动跳转到表格详情页
+    wx.navigateTo({
+      url: '/pages/tableDetail/index?tableId=' + localId + '&tableName=' + encodeURIComponent(name),
+      fail: function () { /* 跳转失败不报错 */ }
+    });
+
+    var self = this;
     cloudService.createTable(tableData).then(function (result) {
       if (result.success !== false && result.data) {
         tableStore.removeTableLocally(localId);
         var t = result.data;
         t.syncStatus = 'synced';
         tableStore.addTableLocally(t);
+        // 迁移本地记录到新的云端 tableId
+        storageService.migrateRecordsCache(localId, t._id);
+        // 如果 tableDetail 页面仍在栈中，实时更新其 tableId
+        self.updateTableDetailPage(localId, t);
       } else {
         syncService.addToQueue({ action: 'createTable', tableId: localId, payload: tableData });
       }

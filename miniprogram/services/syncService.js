@@ -67,6 +67,20 @@ function syncOne(item) {
         }
         return { synced: 1, conflict: true, resolution: resolution };
       }
+      // 同步成功后，将本地 local_ 前缀记录替换为云端真实记录
+      if (item.action === 'addRecord' && item.localId && result.data) {
+        storageService.replaceRecordIdInCache(item.tableId, item.localId, result.data);
+      } else if (item.action === 'createTable' && result.data) {
+        // createTable 的 tableId 即为 localId
+        var newTableId = result.data._id;
+        storageService.removeTableFromCache(item.tableId);
+        var t = result.data;
+        t.syncStatus = 'synced';
+        storageService.updateTableInCache(t);
+        // 迁移本地记录到新的云端 tableId
+        storageService.migrateRecordsCache(item.tableId, newTableId);
+      }
+
       storageService.dequeueSync(item.id);
       return { synced: 1, result: result };
     } else {
@@ -234,8 +248,16 @@ function pullTableData(tableId) {
 function pullTableList() {
   return cloudService.getTableList().then(function (result) {
     if (result.success !== false && result.data) {
-      storageService.setTablesCache(result.data);
-      return result.data;
+      var cloudTables = result.data;
+      var cloudIds = cloudTables.map(function (t) { return t._id; });
+      // 重新读取本地缓存，避免已被替换的 local_ 幽灵表出现
+      var freshLocal = storageService.getTablesCache();
+      var localOnly = freshLocal.filter(function (t) {
+        return String(t._id).indexOf('local_') === 0 || cloudIds.indexOf(t._id) === -1;
+      });
+      var merged = cloudTables.concat(localOnly);
+      storageService.setTablesCache(merged);
+      return merged;
     }
     return null;
   });

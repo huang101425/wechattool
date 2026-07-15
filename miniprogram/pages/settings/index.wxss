@@ -67,3 +67,62 @@
   font-size: 22rpx;
   color: #C7C7CC;
 }
+
+/* 辅助标注 */
+.memo-usage {
+  color: #007AFF !important;
+}
+.memo-warn {
+  color: #FF9500 !important;
+}
+
+/* ========== 深色模式 ========== */
+.page-dark {
+  background: #000000;
+}
+.page-dark .section-title {
+  color: #8E8E93;
+}
+.page-dark .menu-list {
+  background: #1C1C1E;
+}
+.page-dark .menu-item {
+  border-bottom-color: #2C2C2E;
+}
+.page-dark .menu-label {
+  color: #FFFFFF;
+}
+.page-dark .menu-value {
+  color: #8E8E93;
+}
+.page-dark .menu-arrow {
+  color: #545458;
+}
+.page-dark .version-text {
+  color: #8E8E93;
+}
+.page-dark .copyright {
+  color: #545458;
+}
+
+/* ========== 大字号 ========== */
+.font-large .menu-label {
+  font-size: 36rpx;
+}
+.font-large .menu-value {
+  font-size: 32rpx;
+}
+.font-large .section-title {
+  font-size: 28rpx;
+}
+
+/* ========== 小字号 ========== */
+.font-small .menu-label {
+  font-size: 26rpx;
+}
+.font-small .menu-value {
+  font-size: 22rpx;
+}
+.font-small .section-title {
+  font-size: 22rpx;
+}

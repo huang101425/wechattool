@@ -85,6 +85,13 @@ Page({
 
     tableStore.addTableLocally(localTable);
     wx.hideLoading();
+    wx.showToast({ title: '创建成功', icon: 'success' });
+
+    // 创建成功后跳转到详情页
+    wx.navigateTo({
+      url: '/pages/tableDetail/index?tableId=' + localId + '&tableName=' + encodeURIComponent(name),
+      fail: function () { /* 跳转失败不回退 */ }
+    });
 
     cloudService.createTable(tableData).then(function (result) {
       if (result.success !== false && result.data) {
@@ -92,15 +99,26 @@ Page({
         var t = result.data;
         t.syncStatus = 'synced';
         tableStore.addTableLocally(t);
+        // 迁移本地记录到新的云端 tableId
+        storageService.migrateRecordsCache(localId, t._id);
+        // 更新已打开的 tableDetail 页面
+        try {
+          var pages = getCurrentPages();
+          for (var i = 0; i < pages.length; i++) {
+            var pg = pages[i];
+            if (pg.route === 'pages/tableDetail/index' && pg.data && pg.data.tableId === localId) {
+              pg.setData({ tableId: t._id, tableName: t.name });
+              if (pg.loadData) pg.loadData();
+              break;
+            }
+          }
+        } catch (e) { /* ignore */ }
       } else {
         syncService.addToQueue({ action: 'createTable', tableId: localId, payload: tableData });
       }
     }).catch(function () {
       syncService.addToQueue({ action: 'createTable', tableId: localId, payload: tableData });
     });
-
-    wx.showToast({ title: '创建成功', icon: 'success' });
-    setTimeout(function () { wx.navigateBack(); }, 1000);
   },
 
   onShareAppMessage: function () {

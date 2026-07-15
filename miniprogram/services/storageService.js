@@ -115,6 +115,18 @@ function updateRecordInCache(tableId, record) {
   return setRecordsCache(tableId, records);
 }
 
+// 将本地 local_ 前缀记录替换为云端的真实记录（同步成功后使用）
+function replaceRecordIdInCache(tableId, oldLocalId, cloudRecord) {
+  var records = getRecordsCache(tableId);
+  for (var i = 0; i < records.length; i++) {
+    if (records[i]._id === oldLocalId) {
+      records[i] = cloudRecord;
+      return setRecordsCache(tableId, records);
+    }
+  }
+  return false;
+}
+
 // --- Sync Queue ---
 
 function getSyncQueue() {
@@ -131,6 +143,7 @@ function enqueueSync(item) {
     id: 'sync_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
     action: item.action,
     tableId: item.tableId,
+    localId: item.localId,
     payload: item.payload,
     timestamp: Date.now(),
     retries: 0
@@ -167,6 +180,22 @@ function getLastSyncTime() {
 
 function setLastSyncTime(time) {
   return safeSet(STORAGE_KEYS.lastSyncTime, time || new Date().toISOString());
+}
+
+// 迁移记录：当本地表格被云端表格替换时，将旧 tableId 下的记录迁移到新 tableId
+function migrateRecordsCache(oldTableId, newTableId) {
+  if (!oldTableId || !newTableId || oldTableId === newTableId) return false;
+  var oldRecords = getRecordsCache(oldTableId);
+  if (!oldRecords || oldRecords.length === 0) return false;
+  var newRecords = getRecordsCache(newTableId);
+  for (var i = 0; i < oldRecords.length; i++) {
+    oldRecords[i].tableId = newTableId;
+  }
+  var merged = oldRecords.concat(newRecords);
+  setRecordsCache(newTableId, merged);
+  // 清除旧表记录
+  setRecordsCache(oldTableId, []);
+  return true;
 }
 
 // --- User Settings ---
@@ -275,6 +304,8 @@ module.exports = {
   addRecordToCache: addRecordToCache,
   removeRecordFromCache: removeRecordFromCache,
   updateRecordInCache: updateRecordInCache,
+  replaceRecordIdInCache: replaceRecordIdInCache,
+  migrateRecordsCache: migrateRecordsCache,
   getSyncQueue: getSyncQueue,
   setSyncQueue: setSyncQueue,
   enqueueSync: enqueueSync,

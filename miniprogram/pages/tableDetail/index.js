@@ -282,7 +282,7 @@ Page({
       this.data.allRecords = newRecords;
       this.refreshDisplayData(newRecords);
 
-      syncService.addToQueue({ action: 'addRecord', tableId: tableId, payload: { data: formData, media: attachMedia } });
+      syncService.addToQueue({ action: 'addRecord', tableId: tableId, localId: newRecord._id, payload: { data: formData, media: attachMedia } });
 
       if (isBatch) {
         this.setData({ editData: null, editingRecordId: null });

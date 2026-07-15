@@ -5,7 +5,7 @@ var userStore = require('./store/userStore');
 App({
   onLaunch: function () {
     this.globalData = {
-      env: "wx3d98e47452079cb3",
+      env: "cloud1-d0g5qfub551407821",
     };
     if (!wx.cloud) {
       console.error("请使用 2.2.3 或以上的基础库以使用云能力");

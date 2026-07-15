@@ -47,11 +47,19 @@ function loadTables() {
   var local = storageService.getTablesCache();
   setState({ tables: local, loading: local.length === 0 });
 
-  // 2) 异步拉取云端
+  // 2) 异步拉取云端，与本地合并而非覆盖
   cloudService.getTableList().then(function (result) {
     if (result.success !== false && result.data) {
-      storageService.setTablesCache(result.data);
-      setState({ tables: result.data, loading: false, error: null });
+      var cloudTables = result.data;
+      var cloudIds = cloudTables.map(function (t) { return t._id; });
+      // 重新读取本地缓存（而非使用 onLoad 时的旧快照），避免已被替换的 local_ 幽灵表出现
+      var freshLocal = storageService.getTablesCache();
+      var localOnly = freshLocal.filter(function (t) {
+        return String(t._id).indexOf('local_') === 0 || cloudIds.indexOf(t._id) === -1;
+      });
+      var merged = cloudTables.concat(localOnly);
+      storageService.setTablesCache(merged);
+      setState({ tables: merged, loading: false, error: null });
     } else {
       setState({ loading: false, error: result.message || '加载失败' });
     }
@@ -76,7 +84,9 @@ function updateTableLocally(table) {
 }
 
 function refreshFromCache() {
-  setState({ tables: storageService.getTablesCache() });
+  // 如果已有缓存数据，不要再显示 loading 骨架屏
+  var tables = storageService.getTablesCache();
+  setState({ tables: tables, loading: tables.length === 0 && state.tables.length === 0, error: null });
 }
 
 module.exports = {

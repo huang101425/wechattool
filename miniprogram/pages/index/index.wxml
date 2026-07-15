@@ -49,7 +49,7 @@
 
   <!-- 空状态 -->
   <empty-state
-    wx:elif="{{tables.length === 0 && !loading}}"
+    wx:if="{{tables.length === 0 && !loading}}"
     scene="no-tables"
     actionText="+ 创建表格"
     showAction="{{true}}"
@@ -57,7 +57,7 @@
   </empty-state>
 
   <!-- Table Grid -->
-  <view class="card-grid" wx:else>
+  <view class="card-grid" wx:if="{{tables.length > 0 && !loading}}">
     <table-card
       wx:for="{{tables}}"
       wx:key="_id"
